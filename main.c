@@ -2,8 +2,10 @@
 
 int main(int argc, char **argv)
 {
+    flag flags = {0};
 	node *a;
 	node *b;
+    int i = 1;
 
     a = NULL;
     b = NULL;
@@ -11,17 +13,16 @@ int main(int argc, char **argv)
 
     if (argc == 1 || (argc == 2 && !argv[1][0]))
 		return (1);
-	else if (argc == 2)
-		argv = ft_split(argv[1], ' ');
-    
 
-    int i = 0;
-    while (argv[i])
+	while(i<argc && is_valid_flag( argv[i],&flags))
     {
-        printf("%s\n",argv[i]);
         i++;
     }
-
+    if (sum_struct(flags))
+    {
+        strct_error();
+    }
+    
 
 
 

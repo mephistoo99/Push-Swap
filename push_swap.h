@@ -16,10 +16,11 @@ typedef struct tlist_n
 
 typedef struct is_flag
 {
-	int simple = 0;
-	int complex = 0;
-	int medium = 0;
-	int adaptive = 0;
+	int simple;
+	int complex;
+	int medium;
+	int adaptive;
+	int bench;
 } flag;
 
 char	**ft_split(char *s, char c);
@@ -29,6 +30,15 @@ void pa(node **headA,node **headB);
 void ss(node **headA,node **headB);
 void	sb(node **head);
 void	sa(node **head);
+int is_valid_flag(char *str,flag *f);
+int sum_struct(flag f);
+void strct_error();
+
+
+
+
+
+
 
 
 #endif
