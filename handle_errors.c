@@ -14,7 +14,7 @@ int	error_duplicate(node *a, int n)
 
 void	free_stack(node **stack)
 {
-	noce	*tmp;
+	node	*tmp;
 	node	*current;
 
 	if (!stack)
@@ -77,7 +77,7 @@ int is_valid_flag(char *str,flag *f)
     return (0);
 }
 
-int is_valid_number(char *str)
+int is_valid_number(char *str,node **a)
 {
     int i;
 
@@ -85,11 +85,11 @@ int is_valid_number(char *str)
     if (str[i] == '-' || str[i] == '+')
         i++;
     if (str[i] == '\0')
-        return (0);
+        input_error(a);
     while (str[i])
     {
         if (str[i] < '0' || str[i] > '9')
-            return (0);
+            input_error(a);
         i++;
     }
     return (1);
@@ -110,5 +110,13 @@ int sum_struct(flag f)
 void strct_error()
 {
 	printf("Error!");
+	exit(1);
+}
+
+void input_error(node **a)
+{
+	free_stack(a);
+	printf("Error!");
+
 	exit(1);
 }

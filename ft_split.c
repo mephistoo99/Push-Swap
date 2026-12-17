@@ -1,6 +1,5 @@
 #include "push_swap.h"
 
-
 size_t	count_words(char *s, char c)
 {
 	size_t	words;

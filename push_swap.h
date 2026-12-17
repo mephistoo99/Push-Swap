@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+//--------------------structs----------------------
 typedef struct tlist_n
 {
 	int number;
@@ -22,20 +23,37 @@ typedef struct is_flag
 	int adaptive;
 	int bench;
 } flag;
+//-------------------------------------------------
 
-char	**ft_split(char *s, char c);
+//-------------------linkedlists-------------------
+node *create_node(int number);
+void link_nodes(node **node1, node *node2);
+void *iterate_list(node *head);
+void	print_list(node *head);
+void	print_list_reversed(node *head);
+//-------------------------------------------------
+
+//------------------check errors-------------------
+int is_valid_flag(char *str,flag *f);
+void strct_error();
+int sum_struct(flag f);
+int is_valid_number(char *str,node **a);
+void input_error(node **a);
+//-------------------------------------------------
+
+
+//------------------swap functions------------------
 void ra(node **head);
 void pb(node **headA,node **headB);
 void pa(node **headA,node **headB);
 void ss(node **headA,node **headB);
 void	sb(node **head);
 void	sa(node **head);
-int is_valid_flag(char *str,flag *f);
-int sum_struct(flag f);
-void strct_error();
+//-------------------------------------------------
 
 
-
+//------------------other functions----------------
+char	**ft_split(char *s, char c);
 
 
 

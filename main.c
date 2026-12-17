@@ -14,7 +14,7 @@ int main(int argc, char **argv)
     if (argc == 1 || (argc == 2 && !argv[1][0]))
 		return (1);
 
-	while(i<argc && is_valid_flag( argv[i],&flags))
+	while(i<argc && is_valid_flag(argv[i],&flags))
     {
         i++;
     }
@@ -22,7 +22,13 @@ int main(int argc, char **argv)
     {
         strct_error();
     }
-    
+    while(i<argc && is_valid_number(argv[i],&a))
+    {
+        link_nodes(&a,create_node(atoi(argv[i])));
+        i++;
+    }
+    print_list(a);
+
 
 
 
