@@ -19,6 +19,7 @@ int	parse_arg(char *arg, node **a)
 {
 	char	**nums;
 	int		j;
+	long	n;
 
 	nums = ft_split(arg, ' ');
 	if (!nums || !nums[0])
@@ -34,7 +35,13 @@ int	parse_arg(char *arg, node **a)
 			free_split(nums);
 			return (0);
 		}
-		link_nodes(a, create_node(atoi(nums[j])));
+		n = atol(nums[j]);
+		if (n > 2147483647 || n < -2147483648 || error_duplicate(*a, (int)n))
+		{
+			free_split(nums);
+			free_errors(a);
+		}
+		link_nodes(a, create_node(n));
 		j++;
 	}
 	free_split(nums);

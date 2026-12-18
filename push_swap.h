@@ -39,6 +39,8 @@ void strct_error();
 int sum_struct(flag f);
 int is_valid_number(char *str,node **a);
 void input_error(node **a);
+int	error_duplicate(node *a, int n);
+void	free_errors(node **a);
 //-------------------------------------------------
 
 
@@ -57,6 +59,20 @@ char	**ft_split(char *s, char c);
 void	free_split(char **tab);
 int	parse_arg(char *arg, node **a);
 
+//---------------------swaps-----------------------
+void	sa(node **head);
+void	sb(node **head);
+void ss(node **headA,node **headB);
+void pa(node **headA,node **headB);
+void pb(node **headA,node **headB);
+void ra(node **head);
+void rb(node **head);
+void rr(node **headA,node **headB);
+void	rra(node **head);
+void	rrb(node **head);
+void	rrr(node **headA, node **headB);
+
+//-------------------------------------------------
 
 
 #endif
