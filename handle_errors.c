@@ -117,6 +117,5 @@ void input_error(node **a)
 {
 	free_stack(a);
 	printf("Error!");
-
 	exit(1);
 }

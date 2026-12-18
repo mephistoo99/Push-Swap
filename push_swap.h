@@ -54,8 +54,8 @@ void	sa(node **head);
 
 //------------------other functions----------------
 char	**ft_split(char *s, char c);
-
-
+void	free_split(char **tab);
+int	parse_arg(char *arg, node **a);
 
 
 
