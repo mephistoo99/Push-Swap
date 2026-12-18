@@ -10,7 +10,6 @@ node *create_node(int number)
 	}
 	new_node->number = number;
 	new_node->index = index;
-	new_node->target_index;
 	new_node->next = NULL;
 	new_node->prev = NULL;
 	index++;
