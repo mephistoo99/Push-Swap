@@ -23,6 +23,23 @@ typedef struct is_flag
 	int adaptive;
 	int bench;
 } flag;
+
+typedef struct bench
+{
+	int bench;
+	double disorder;
+	int sa;
+	int sb;
+	int ss;
+	int pa;
+	int pb;
+	int ra;
+	int rb;
+	int rr;
+	int rra;
+	int rrb;
+	int rrr;
+} ben;
 //-------------------------------------------------
 
 //-------------------linkedlists-------------------
@@ -31,6 +48,8 @@ void link_nodes(node **node1, node *node2);
 void *iterate_list(node *head);
 void	print_list(node *head);
 void	print_list_reversed(node *head);
+int stack_size(node *a);
+double compute_disorder(node *a);
 //-------------------------------------------------
 
 //------------------check errors-------------------
@@ -43,34 +62,36 @@ int	error_duplicate(node *a, int n);
 void	free_errors(node **a);
 //-------------------------------------------------
 
-
-//------------------swap functions------------------
-void ra(node **head);
-void pb(node **headA,node **headB);
-void pa(node **headA,node **headB);
-void ss(node **headA,node **headB);
-void	sb(node **head);
-void	sa(node **head);
-//-------------------------------------------------
-
-
 //------------------other functions----------------
 char	**ft_split(char *s, char c);
 void	free_split(char **tab);
 int	parse_arg(char *arg, node **a);
+void bench(ben *stats);
+int total_sw(ben *stats);
+//-------------------------------------------------
 
 //---------------------swaps-----------------------
-void	sa(node **head);
-void	sb(node **head);
-void ss(node **headA,node **headB);
-void pa(node **headA,node **headB);
-void pb(node **headA,node **headB);
-void ra(node **head);
-void rb(node **head);
-void rr(node **headA,node **headB);
-void	rra(node **head);
-void	rrb(node **head);
-void	rrr(node **headA, node **headB);
+void	sa(node **head, ben *stats);
+void	sb(node **head, ben *stats);
+void	ss(node **headA, node **headB, ben *stats);
+void	pa(node **headA, node **headB, ben *stats);
+void	pb(node **headA, node **headB, ben *stats);
+void	ra(node **head, ben *stats);
+void	rb(node **head, ben *stats);
+void	rr(node **headA, node **headB, ben *stats);
+void	rra(node **head, ben *stats);
+void	rrb(node **head, ben *stats);
+void	rrr(node **headA, node **headB, ben *stats);
+
+//-------------------------------------------------
+
+//--------------------sorting----------------------
+void    sort_three(node **a,ben *stats);
+int return_flag(flag flags);
+void    sort_stack(node **a,flag flags,ben *stats);
+void medium_sort(node **a,node **b,int size,ben *stats);
+
+
 
 //-------------------------------------------------
 
