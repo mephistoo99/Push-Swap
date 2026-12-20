@@ -18,26 +18,35 @@ void	swap(node **head)
 	*head = node2;
 }
 
-void	sa(node **head)
+void	sa(node **head, ben *stats)
 {
 	swap(head);
-	write(1, "sa\n", 3);
+	if (stats && stats->bench == 1)
+		stats->sa++;
+	else
+		write(1, "sa\n", 3);
 }
 
-void	sb(node **head)
+void	sb(node **head, ben *stats)
 {
 	swap(head);
-	write(1, "sb\n", 3);
+	if (stats && stats->bench == 1)
+		stats->sb++;
+	else
+		write(1, "sb\n", 3);
 }
 
-void	ss(node **headA, node **headB)
+void	ss(node **headA, node **headB, ben *stats)
 {
 	swap(headA);
 	swap(headB);
-	write(1, "ss\n", 3);
+	if (stats && stats->bench == 1)
+		stats->ss++;
+	else
+		write(1, "ss\n", 3);
 }
 
-void	pa(node **headA, node **headB)
+void	pa(node **headA, node **headB, ben *stats)
 {
 	node	*temp;
 
@@ -52,10 +61,13 @@ void	pa(node **headA, node **headB)
 	if (*headA)
 		(*headA)->prev = temp;
 	*headA = temp;
-	write(1, "pa\n", 3);
+	if (stats && stats->bench == 1)
+		stats->pa++;
+	else
+		write(1, "pa\n", 3);
 }
 
-void	pb(node **headA, node **headB)
+void	pb(node **headA, node **headB, ben *stats)
 {
 	node	*temp;
 
@@ -70,7 +82,10 @@ void	pb(node **headA, node **headB)
 	if (*headB)
 		(*headB)->prev = temp;
 	*headB = temp;
-	write(1, "pb\n", 3);
+	if (stats && stats->bench == 1)
+		stats->pb++;
+	else
+		write(1, "pb\n", 3);
 }
 
 void	rotate(node **head)
@@ -91,23 +106,32 @@ void	rotate(node **head)
 	first->next = NULL;
 }
 
-void	ra(node **head)
+void	ra(node **head, ben *stats)
 {
 	rotate(head);
-	write(1, "ra\n", 3);
+	if (stats && stats->bench == 1)
+		stats->ra++;
+	else
+		write(1, "ra\n", 3);
 }
 
-void	rb(node **head)
+void	rb(node **head, ben *stats)
 {
 	rotate(head);
-	write(1, "rb\n", 3);
+	if (stats && stats->bench == 1)
+		stats->rb++;
+	else
+		write(1, "rb\n", 3);
 }
 
-void	rr(node **headA, node **headB)
+void	rr(node **headA, node **headB, ben *stats)
 {
 	rotate(headA);
 	rotate(headB);
-	write(1, "rr\n", 3);
+	if (stats && stats->bench == 1)
+		stats->rr++;
+	else
+		write(1, "rr\n", 3);
 }
 
 void	reverse_rotate(node **head)
@@ -126,21 +150,30 @@ void	reverse_rotate(node **head)
 	*head = last;
 }
 
-void	rra(node **head)
+void	rra(node **head, ben *stats)
 {
 	reverse_rotate(head);
-	write(1, "rra\n", 4);
+	if (stats && stats->bench == 1)
+		stats->rra++;
+	else
+		write(1, "rra\n", 4);
 }
 
-void	rrb(node **head)
+void	rrb(node **head, ben *stats)
 {
 	reverse_rotate(head);
-	write(1, "rrb\n", 4);
+	if (stats && stats->bench == 1)
+		stats->rrb++;
+	else
+		write(1, "rrb\n", 4);
 }
 
-void	rrr(node **headA, node **headB)
+void	rrr(node **headA, node **headB, ben *stats)
 {
 	reverse_rotate(headA);
 	reverse_rotate(headB);
-	write(1, "rrr\n", 4);
+	if (stats && stats->bench == 1)
+		stats->rrr++;
+	else
+		write(1, "rrr\n", 4);
 }

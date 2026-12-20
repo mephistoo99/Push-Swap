@@ -1,73 +1,77 @@
 #ifndef PUSH_SWAP_H
-#define PUSH_SWAP_H
+# define PUSH_SWAP_H
 
-#include <unistd.h>
-#include <stdlib.h>
-#include <stdio.h>
+# include <unistd.h>
+# include <stdlib.h>
+# include <stdio.h>
 
 //--------------------structs----------------------
 typedef struct tlist_n
 {
-	int number;
-	int index;
-	struct tlist_n *next;
-	struct tlist_n *prev;
-	int target_index;
-} node;
+	int				number;
+	int				index;
+	struct tlist_n	*next;
+	struct tlist_n	*prev;
+	int				target_index;
+}	node;
 
 typedef struct is_flag
 {
-	int simple;
-	int complex;
-	int medium;
-	int adaptive;
-	int bench;
-} flag;
+	int	simple;
+	int	complex;
+	int	medium;
+	int	adaptive;
+	int	bench;
+}	flag;
 
 typedef struct bench
 {
-	int bench;
-	double disorder;
-	int sa;
-	int sb;
-	int ss;
-	int pa;
-	int pb;
-	int ra;
-	int rb;
-	int rr;
-	int rra;
-	int rrb;
-	int rrr;
-} ben;
+	int		bench;
+	double	disorder;
+	int		sa;
+	int		sb;
+	int		ss;
+	int		pa;
+	int		pb;
+	int		ra;
+	int		rb;
+	int		rr;
+	int		rra;
+	int		rrb;
+	int		rrr;
+}	ben;
 //-------------------------------------------------
 
 //-------------------linkedlists-------------------
-node *create_node(int number);
-void link_nodes(node **node1, node *node2);
-void *iterate_list(node *head);
+node	*create_node(int number);
+void	link_nodes(node **node1, node *node2);
+void	*iterate_list(node *head);
 void	print_list(node *head);
 void	print_list_reversed(node *head);
-int stack_size(node *a);
-double compute_disorder(node *a);
+int		stack_size(node *a);
+double	compute_disorder(node **a, ben *stats);
 //-------------------------------------------------
 
 //------------------check errors-------------------
-int is_valid_flag(char *str,flag *f);
-void strct_error();
-int sum_struct(flag f);
-int is_valid_number(char *str,node **a);
-void input_error(node **a);
-int	error_duplicate(node *a, int n);
+int		is_valid_flag(char *str, flag *f);
+void	strct_error(void);
+int		sum_struct(flag f);
+int		is_valid_number(char *str, node **a);
+void	input_error(node **a);
+int		error_duplicate(node *a, int n);
 void	free_errors(node **a);
+void	free_stack(node **stack);
 //-------------------------------------------------
 
 //------------------other functions----------------
 char	**ft_split(char *s, char c);
 void	free_split(char **tab);
-int	parse_arg(char *arg, node **a);
-void bench(ben *stats);
-int total_sw(ben *stats);
+int		parse_arg(char *arg, node **a);
+void	bench(ben *stats);
+int		total_sw(ben *stats);
+void	ft_putchar(char c);
+void	ft_putnbr(long n);
+void	print_percent(double num);
 //-------------------------------------------------
 
 //---------------------swaps-----------------------
@@ -82,18 +86,13 @@ void	rr(node **headA, node **headB, ben *stats);
 void	rra(node **head, ben *stats);
 void	rrb(node **head, ben *stats);
 void	rrr(node **headA, node **headB, ben *stats);
-
 //-------------------------------------------------
 
 //--------------------sorting----------------------
-void    sort_three(node **a,ben *stats);
-int return_flag(flag flags);
-void    sort_stack(node **a,flag flags,ben *stats);
-void medium_sort(node **a,node **b,int size,ben *stats);
-
-
-
+void	sort_three(node **a, ben *stats);
+int		return_flag(flag flags);
+void	sort_stack(node **a, flag flags, ben *stats);
+void	medium_sort(node **a, node **b, int size, ben *stats);
 //-------------------------------------------------
-
 
 #endif
