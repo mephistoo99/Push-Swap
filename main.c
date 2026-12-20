@@ -31,7 +31,8 @@ int	main(int argc, char **argv)
 	medium_sort(&a, &b, stack_size(a), &stats);
 	if (flags.bench == 1)
 		bench(&stats);
-	// print_list(a);
+	printf("\n");
+	print_list(a);
 
 	return (0);
 }
