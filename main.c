@@ -32,7 +32,7 @@ int	main(int argc, char **argv)
 	if (flags.bench == 1)
 		bench(&stats);
 	printf("\n");
-	print_list(a);
+	// print_list(a);
 
 	return (0);
 }
