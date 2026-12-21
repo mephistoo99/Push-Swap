@@ -12,7 +12,12 @@ void	bench(ben *stats,flag *flags)
 	else if (flags->complex == 1)
 		printf("[bench] strategy: Complex / O(nlog(n))\n");
 	else
-		printf("[bench] strategy: Medium / O(n√n)\n");
+		if (stats->disorder < 0.2)
+			printf("[bench] strategy: Adaptive / O(n²)\n");
+		else if (stats->disorder < 0.5)
+			printf("[bench] strategy: Adaptive / O(n√n)\n");
+		else
+			printf("[bench] strategy: Adaptive / O(nlog(n))\n");
 	printf("[bench] Total_ops:  %d\n", total_sw(stats));
 	printf("[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n",
 		stats->sa, stats->sb, stats->ss, stats->pa, stats->pb);
