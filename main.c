@@ -27,12 +27,10 @@ int	main(int argc, char **argv)
 	}
 	stats.bench = flags.bench;
 	compute_disorder(&a, &stats);
-	// sort_stack(&a, flags);
-	medium_sort(&a, &b, stack_size(a), &stats);
+	sort_stack(&a, flags, &stats);
 	if (flags.bench == 1)
-		bench(&stats);
-	printf("\n");
-	// print_list(a);
+		bench(&stats,&flags);
+
 
 	return (0);
 }

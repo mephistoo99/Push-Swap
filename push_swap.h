@@ -67,11 +67,14 @@ void	free_stack(node **stack);
 char	**ft_split(char *s, char c);
 void	free_split(char **tab);
 int		parse_arg(char *arg, node **a);
-void	bench(ben *stats);
+void	bench(ben *stats,flag *flags);
 int		total_sw(ben *stats);
 void	ft_putchar(char c);
 void	ft_putnbr(long n);
 void	print_percent(double num);
+void	assign_index(node *stack);
+int	find_max_index(node *b);
+int len_node(node *a);
 //-------------------------------------------------
 
 //---------------------swaps-----------------------
@@ -89,10 +92,11 @@ void	rrr(node **headA, node **headB, ben *stats);
 //-------------------------------------------------
 
 //--------------------sorting----------------------
-void	sort_three(node **a, ben *stats);
 int		return_flag(flag flags);
 void	sort_stack(node **a, flag flags, ben *stats);
 void	medium_sort(node **a, node **b, int size, ben *stats);
+void	turk_sort(node **a, node **b, ben *stats);
+void	radix_sort(node **a, node **b,ben *stats);
 //-------------------------------------------------
 
 #endif

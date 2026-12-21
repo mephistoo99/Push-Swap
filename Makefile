@@ -1,5 +1,5 @@
 NAME	= push_swap
-SRC		= ft_split.c handle_errors.c linkedlist.c main.c swaps.c tools.c medium.c bench.c print_desorder.c disorder.c
+SRC		= ft_split.c handle_errors.c linkedlist.c main.c swaps.c tools.c medium.c bench.c print_desorder.c disorder.c turkalgo.c sort_stacks.c radix_sort.c
 HEADER	= push_swap.h
 OBJS	= $(SRC:.c=.o)
 CC		= cc

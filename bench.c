@@ -1,11 +1,18 @@
 #include "push_swap.h"
 
-void	bench(ben *stats)
+void	bench(ben *stats,flag *flags)
 {
 	write(1, "[bench] disorder: ", 18);
 	print_percent(stats->disorder);
 	write(1, "\n", 1);
-	printf("[bench] strategy: Medium / O(n√n)\n");
+	if (flags->simple == 1)
+		printf("[bench] strategy: Simple / O(n²)\n");
+	else if (flags->medium == 1)
+		printf("[bench] strategy: Medium / O(n√n)\n");
+	else if (flags->complex == 1)
+		printf("[bench] strategy: Complex / O(nlog(n))\n");
+	else
+		printf("[bench] strategy: Medium / O(n√n)\n");
 	printf("[bench] Total_ops:  %d\n", total_sw(stats));
 	printf("[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n",
 		stats->sa, stats->sb, stats->ss, stats->pa, stats->pb);

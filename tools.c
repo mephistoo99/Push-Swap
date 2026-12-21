@@ -47,3 +47,14 @@ int	parse_arg(char *arg, node **a)
 	free_split(nums);
 	return (1);
 }
+
+int len_node(node *a)
+{
+	int len = 0;
+	while(a)
+	{
+		len++;
+		a=a->next;
+	}
+	return len;
+}
