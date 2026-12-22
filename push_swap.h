@@ -1,9 +1,9 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+#include "ft_printf/ft_printf.h"
 # include <unistd.h>
 # include <stdlib.h>
-# include <stdio.h>
 
 //--------------------structs----------------------
 typedef struct tlist_n
@@ -69,7 +69,7 @@ void	free_split(char **tab);
 int		parse_arg(char *arg, node **a);
 void	bench(ben *stats,flag *flags);
 int		total_sw(ben *stats);
-void	ft_putchar(char c);
+// void	ft_putchar(char c);
 void	ft_putnbr(long n);
 void	print_percent(double num);
 void	assign_index(node *stack);

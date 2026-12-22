@@ -16,32 +16,32 @@ node *create_node(int number)
 	return new_node;
 }
 
-void	print_list(node *head)
-{
-	node *current = head;
-	while (current != NULL)
-	{
-		printf("Node number: %d, Index: %d\n", current->number, current->index);
-		current = current->next;
-	}
-	return;
-}
+// void	print_list(node *head)
+// {
+// 	node *current = head;
+// 	while (current != NULL)
+// 	{
+// 		printf("Node number: %d, Index: %d\n", current->number, current->index);
+// 		current = current->next;
+// 	}
+// 	return;
+// }
 
-void	print_list_reversed(node *head)
-{
-	node *current = head;
-	while (current->next != NULL)
-	{
-		current = current->next;
-	}
-	printf("%d\n",current->number);
-	while (current != NULL)
-	{
-		printf("Node number: %d, Index: %d\n", current->number, current->index);
-		current = current->prev;
-	}
-	return;
-}
+// void	print_list_reversed(node *head)
+// {
+// 	node *current = head;
+// 	while (current->next != NULL)
+// 	{
+// 		current = current->next;
+// 	}
+// 	printf("%d\n",current->number);
+// 	while (current != NULL)
+// 	{
+// 		printf("Node number: %d, Index: %d\n", current->number, current->index);
+// 		current = current->prev;
+// 	}
+// 	return;
+// }
 
 void *iterate_list(node *head)
 {
