@@ -34,7 +34,7 @@ void	free_stack(node **stack)
 void	free_errors(node **a)
 {
 	free_stack(a);
-	printf("Error!\n");
+	printf("Error\n");
 	exit(1);
 }
 //----------------------------------------------------------------------------------------------------//
@@ -110,13 +110,13 @@ int sum_struct(flag f)
 
 void strct_error()
 {
-	printf("Error!\n");
+	printf("Error\n");
 	exit(1);
 }
 
 void input_error(node **a)
 {
 	free_stack(a);
-	printf("Error!\n");
+	printf("Error\n");
 	exit(1);
 }
