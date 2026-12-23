@@ -8,10 +8,9 @@
 //--------------------structs----------------------
 typedef struct tlist_n
 {
-	int				number;
+	long			number;
 	int				index;
 	struct tlist_n	*next;
-	struct tlist_n	*prev;
 	int				target_index;
 }	node;
 
@@ -58,7 +57,7 @@ void	strct_error(void);
 int		sum_struct(flag f);
 int		is_valid_number(char *str, node **a);
 void	input_error(node **a);
-int		error_duplicate(node *a, int n);
+int		error_duplicate(node *a, long n);
 void	free_errors(node **a);
 void	free_stack(node **stack);
 //-------------------------------------------------
@@ -75,6 +74,7 @@ void	print_percent(double num);
 void	assign_index(node *stack);
 int	find_max_index(node *b);
 int len_node(node *a);
+long	ft_atoi(char *s);
 //-------------------------------------------------
 
 //---------------------swaps-----------------------

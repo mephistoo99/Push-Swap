@@ -11,7 +11,6 @@ node *create_node(int number)
 	new_node->number = number;
 	new_node->index = index;
 	new_node->next = NULL;
-	new_node->prev = NULL;
 	index++;
 	return new_node;
 }
@@ -71,6 +70,5 @@ void link_nodes(node **node1, node *node2)
 	{
 		node *target = iterate_list(*node1);
 		target->next = node2;
-		node2->prev = target;
 	}
 }

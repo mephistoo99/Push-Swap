@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-int	error_duplicate(node *a, int n)
+int	error_duplicate(node *a, long n)
 {
 	if (!a)
 		return (0);

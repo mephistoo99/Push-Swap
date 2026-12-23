@@ -35,7 +35,7 @@ int	parse_arg(char *arg, node **a)
 			free_split(nums);
 			return (0);
 		}
-		n = atol(nums[j]);
+		n = ft_atoi(nums[j]);
 		if (n > 2147483647 || n < -2147483648 || error_duplicate(*a, (int)n))
 		{
 			free_split(nums);

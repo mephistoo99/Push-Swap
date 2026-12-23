@@ -10,11 +10,7 @@ void	swap(node **head)
 	node1 = *head;
 	node2 = node1->next;
 	node1->next = node2->next;
-	if (node2->next)
-		node2->next->prev = node1;
-	node2->prev = NULL;
 	node2->next = node1;
-	node1->prev = node2;
 	*head = node2;
 }
 
@@ -54,12 +50,7 @@ void	pa(node **headA, node **headB, ben *stats)
 		return ;
 	temp = *headB;
 	*headB = (*headB)->next;
-	if (*headB)
-		(*headB)->prev = NULL;
 	temp->next = *headA;
-	temp->prev = NULL;
-	if (*headA)
-		(*headA)->prev = temp;
 	*headA = temp;
 	if (stats && stats->bench == 1)
 		stats->pa++;
@@ -75,12 +66,7 @@ void	pb(node **headA, node **headB, ben *stats)
 		return ;
 	temp = *headA;
 	*headA = (*headA)->next;
-	if (*headA)
-		(*headA)->prev = NULL;
 	temp->next = *headB;
-	temp->prev = NULL;
-	if (*headB)
-		(*headB)->prev = temp;
 	*headB = temp;
 	if (stats && stats->bench == 1)
 		stats->pb++;
@@ -97,12 +83,10 @@ void	rotate(node **head)
 		return ;
 	first = *head;
 	*head = (*head)->next;
-	(*head)->prev = NULL;
 	tmp = *head;
 	while (tmp->next)
 		tmp = tmp->next;
 	tmp->next = first;
-	first->prev = tmp;
 	first->next = NULL;
 }
 
@@ -137,16 +121,19 @@ void	rr(node **headA, node **headB, ben *stats)
 void	reverse_rotate(node **head)
 {
 	node	*last;
+	node	*second_last;
 
 	if (!head || !*head || !(*head)->next)
 		return ;
 	last = *head;
+	second_last = NULL;
 	while (last->next)
+	{
+		second_last = last;
 		last = last->next;
-	last->prev->next = NULL;
-	last->prev = NULL;
+	}
+	second_last->next = NULL;
 	last->next = *head;
-	(*head)->prev = last;
 	*head = last;
 }
 
