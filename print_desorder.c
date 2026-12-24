@@ -1,6 +1,5 @@
 #include "push_swap.h"
 
-
 void	ft_putnbr(long n)
 {
 	if (n >= 10)

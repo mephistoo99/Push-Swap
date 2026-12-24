@@ -31,6 +31,7 @@ int	main(int argc, char **argv)
 	if (flags.bench == 1)
 		bench(&stats,&flags);
 
-
+	free_stack(&a);
+	free_stack(&b);
 	return (0);
 }
