@@ -5,12 +5,12 @@ OBJS	= $(SRC:.c=.o)
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
 RM		= rm -f
-PRINTF  = printf/libftprintf.a
+
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	@$(CC) $(CFLAGS) $(OBJS) $(PRINTF) -o $(NAME)
+	@$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 %.o: %.c $(HEADER)
 	@$(CC) $(CFLAGS) -c $< -o $@

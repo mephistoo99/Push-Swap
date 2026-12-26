@@ -1,10 +1,17 @@
 #include "push_swap.h"
 
-void	ft_putnbr(long n)
+void	ft_putnbbr(long n)
 {
 	if (n >= 10)
-		ft_putnbr(n / 10);
-	ft_putchar((n % 10) + '0');
+		ft_putnbbr(n / 10);
+	ft_putchaar((n % 10) + '0');
+}
+
+int	ft_putchaar(char c)
+{
+	if (write(2, &c, 1) == -1)
+		return (-1);
+	return (1);
 }
 
 void	print_percent(double num)
@@ -14,15 +21,15 @@ void	print_percent(double num)
 	double	frac_part = pct - (double)int_part;
 	int		i = 0;
 
-	ft_putnbr(int_part);
-	ft_putchar('.');
+	ft_putnbbr(int_part);
+	ft_putchaar('.');
 	while (i < 2)
 	{
 		frac_part *= 10.0;
 		int digit = (int)frac_part;
-		ft_putchar(digit + '0');
+		ft_putchaar(digit + '0');
 		frac_part -= digit;
 		i++;
 	}
-	ft_putchar('%');
+	ft_putchaar('%');
 }

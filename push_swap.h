@@ -1,7 +1,7 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-#include "printf/ft_printf.h"
+// #include "printf/ft_printf.h"
 # include <unistd.h>
 # include <stdlib.h>
 
@@ -68,13 +68,14 @@ void	free_split(char **tab);
 int		parse_arg(char *arg, node **a);
 void	bench(ben *stats,flag *flags);
 int		total_sw(ben *stats);
-// void	ft_putchar(char c);
 void	ft_putnbr(long n);
 void	print_percent(double num);
 void	assign_index(node *stack);
 int	find_max_index(node *b);
 int len_node(node *a);
 long	ft_atoi(char *s);
+int	ft_putchaar(char c);
+void	ft_putnbbr(long n);
 //-------------------------------------------------
 
 //---------------------swaps-----------------------
